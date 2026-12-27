@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Mesh Deck
+Comment=Meshtastic and MeshCore chats, nodes and map over a LoRa radio
+Exec=mesh-deck
+Icon=mesh-deck
+Terminal=false
+Categories=Utility;

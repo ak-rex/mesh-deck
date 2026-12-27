@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Mesh Deck
+Exec=/usr/bin/mesh-deck
+Terminal=false
+Icon=share/images/mesh-deck.png
+Type=Application

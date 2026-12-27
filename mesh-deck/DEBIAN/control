@@ -1,0 +1,9 @@
+Package: mesh-deck
+Version: 0.2
+Maintainer: mesh-deck <rex@linux.com>
+Section: hamradio
+Architecture: arm64
+Priority: optional
+Depends: libc6 (>= 2.38), libsdl2-2.0-0, libcurl4t64
+Provides: mesh-deck
+Description: Meshtastic and MeshCore client that runs the LoRa radio itself, in a window or fullscreen on the framebuffer.

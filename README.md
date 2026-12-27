@@ -155,6 +155,19 @@ It takes boards with an ESP32-S3 and an SX1262:
 
 For x86, `make CC=gcc`. `make test` runs the tests. The bridge comes built in `src/bridge_code.h`; `make bridge` rebuilds it from `bridge/esp32s3.c` with Espressif's Xtensa compiler.
 
+## Building the .deb
+
+    make
+    rsync -a --delete --exclude=.gitkeep mesh-deck/ build/mesh-deck/
+    install -D -m 755 build/aarch64-linux-gnu/mesh-deck build/mesh-deck/usr/bin/mesh-deck
+    dpkg-deb --root-owner-group --build build/mesh-deck build/mesh-deck.deb
+
+For amd64, build with `make CC=gcc`, install `build/x86_64-linux-gnu/mesh-deck` and set `Architecture: amd64` in `build/mesh-deck/DEBIAN/control`. The package depends on `libc6 (>= 2.38), libsdl2-2.0-0, libcurl4t64`, puts a Mesh Deck entry in the Accessories menu and in the Cardputer Zero's APPLaunch, and installs a man page (`man mesh-deck`).
+
+## Releases
+
+Pushing a tag like `v0.2` runs `.github/workflows/release.yml`: it builds and tests on amd64 and arm64 in Debian trixie, packages both debs and publishes them as `mesh-deck-amd64.deb` and `mesh-deck-arm64.deb` on a GitHub release, with the top changelog entry as the notes. The tag has to match the version in the Makefile and `DEBIAN/control`.
+
 ## License
 
 GPL-3.0, see [LICENSE](LICENSE). The region table, presets, packet format and roles follow the [Meshtastic firmware](https://github.com/meshtastic/firmware), which is GPL-3.0. The MeshCore packet format, presets and roles follow [MeshCore](https://github.com/meshcore-dev/MeshCore), which is MIT. The signature check and curve math in `ed25519` is Orson Peters' library, zlib license. LVGL is MIT. Not connected with or endorsed by Meshtastic or MeshCore. Meshtastic is a registered trademark of Meshtastic LLC.
