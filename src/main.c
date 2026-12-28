@@ -34,7 +34,6 @@
 #define SAVE_MS 60000
 #define POWER_MS 60000
 #define QUIET_MS 30000
-#define GPS_PORT "/dev/serial0"
 
 static mesh_t s_mesh[2];
 static mesh_me_t s_me;
@@ -284,7 +283,7 @@ static void use_position(int how)
 	if (how != POS_GPS)
 		gps_stop();
 	else
-		gps_start(GPS_PORT);
+		gps_start();
 	pthread_mutex_lock(&s_lock);
 	s_position = how;
 	s_me.share = how != POS_OFF;

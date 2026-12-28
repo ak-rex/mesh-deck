@@ -51,7 +51,7 @@ Nothing goes out until a region is picked, or a preset on MeshCore. TRANSMIT on 
 - The app listens before it sends, keeps to each region's power limit, and stops when a region's hourly airtime is used up.
 - Your keys are in `~/.local/share/mesh-deck/identity`: keep that file private, and copy it to stay the same node on another machine.
 
-Your position is private until you turn it on with YOUR POSITION on the RADIO tab. It comes from the GPS on `/dev/serial0`, which only one program can read at a time, or from the one you typed in. On a public channel it's rounded to about 3 km.
+Your position is private until you turn it on with YOUR POSITION on the RADIO tab. It comes from the GPS, found by itself on any onboard serial port, which only one program can read at a time, or from the one you typed in. On a public channel it's rounded to about 3 km.
 
 ## Roles
 
@@ -166,7 +166,7 @@ For amd64, build with `make CC=gcc`, install `build/x86_64-linux-gnu/mesh-deck` 
 
 ## Releases
 
-Pushing a tag like `v0.2` runs `.github/workflows/release.yml`: it builds and tests on amd64 and arm64 in Debian trixie, packages both debs and publishes them as `mesh-deck-amd64.deb` and `mesh-deck-arm64.deb` on a GitHub release, with the top changelog entry as the notes. The tag has to match the version in the Makefile and `DEBIAN/control`.
+Pushing a tag like `v0.4` runs `.github/workflows/release.yml`: it builds and tests on amd64 and arm64 in Debian trixie, packages both debs and publishes them as `mesh-deck-amd64.deb` and `mesh-deck-arm64.deb` on a GitHub release, with the top changelog entry as the notes. The tag has to match the version in the Makefile and `DEBIAN/control`.
 
 ## License
 

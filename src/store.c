@@ -1,4 +1,5 @@
 #define _GNU_SOURCE
+#include <fcntl.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -192,9 +193,15 @@ bool store_save(const mesh_t *m, const char *file)
 {
 	char part[560];
 	snprintf(part, sizeof(part), "%s.part", file);
-	FILE *f = fopen(part, "w");
-	if (!f)
+	int fd = open(part, O_WRONLY | O_CREAT | O_TRUNC, 0600);
+	if (fd >= 0)
+		fchmod(fd, 0600);
+	FILE *f = fd >= 0 ? fdopen(fd, "w") : NULL;
+	if (!f) {
+		if (fd >= 0)
+			close(fd);
 		return false;
+	}
 	for (int i = 0; i < m->node_n; i++) {
 		const mesh_node_t *d = &m->nodes[i];
 		int have = d->have_user | d->have_pos << 1 | d->have_alt << 2 | d->have_env << 3 | d->mqtt << 4 | d->star << 5;
